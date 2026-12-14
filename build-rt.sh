@@ -43,7 +43,10 @@ scripts/config --set-str MODULE_SIG_KEY "certs/signing_key.pem"
 
 if [[ "$PROFILE" == "host-slim" ]]; then
   echo "=== Applying host-slim localmodconfig from host-lsmod.txt ==="
-  yes "" | make LLVM="-${PIKA_LLVM_MAJOR}" LLVM_IAS=1 LSMOD="${REPO_ROOT}/host-lsmod.txt" localmodconfig
+  (
+    set +o pipefail
+    yes "" | make LLVM="-${PIKA_LLVM_MAJOR}" LLVM_IAS=1 LSMOD="${REPO_ROOT}/host-lsmod.txt" localmodconfig
+  )
   # Skip multi-GB DWARF debug info package for fast CI builds
   scripts/config \
     -d DEBUG_INFO \
