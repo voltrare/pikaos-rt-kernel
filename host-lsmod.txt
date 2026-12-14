@@ -1,0 +1,171 @@
+Module                  Size  Used by
+overlay               274432  0
+tcp_diag               20480  0
+udp_diag               12288  0
+inet_diag              24576  2 tcp_diag,udp_diag
+xt_connmark            12288  6
+xt_conntrack           12288  4
+xt_MASQUERADE          12288  2
+xt_tcpudp              12288  0
+xt_mark                12288  2
+nft_compat             20480  14
+x_tables               73728  6 xt_conntrack,nft_compat,xt_tcpudp,xt_connmark,xt_MASQUERADE,xt_mark
+nft_chain_nat          12288  2
+nf_nat                 69632  2 nft_chain_nat,xt_MASQUERADE
+nf_conntrack          237568  4 xt_conntrack,nf_nat,xt_connmark,xt_MASQUERADE
+nf_defrag_ipv6         24576  1 nf_conntrack
+nf_defrag_ipv4         12288  1 nf_conntrack
+ccm                    24576  2
+snd_seq_dummy          16384  0
+snd_hrtimer            16384  1
+snd_seq               155648  7 snd_seq_dummy
+snd_seq_device         16384  1 snd_seq
+tun                    77824  8
+nf_tables             499712  109 nft_compat,nft_chain_nat
+zram                   90112  1
+842_compress           24576  1 zram
+842_decompress         20480  1 zram
+lz4hc_compress         20480  1 zram
+spi_nor               221184  1
+mtd                   131072  5 spi_nor
+at24                   32768  0
+mei_hdcp               28672  0
+mei_pxp                20480  0
+joydev                 28672  0
+snd_hda_codec_intelhdmi    28672  1
+spi_intel_platform     12288  1
+firmware_attributes_class    12288  0
+snd_hda_codec_hdmi     65536  1 snd_hda_codec_intelhdmi
+intel_rapl_msr         24576  0
+intel_rapl_common      65536  1 intel_rapl_msr
+iTCO_wdt               16384  0
+x86_pkg_temp_thermal    16384  0
+spi_intel              40960  1 spi_intel_platform
+intel_powerclamp       20480  0
+intel_pmc_bxt          16384  1 iTCO_wdt
+wmi_bmof               12288  0
+coretemp               24576  0
+hp_wmi                 73728  0
+sparse_keymap          12288  1 hp_wmi
+kvm_intel             512000  0
+sunrpc               1015808  1
+kvm                  1798144  1 kvm_intel
+irqbypass              16384  1 kvm
+aesni_intel           114688  2
+gf128mul               16384  1 aesni_intel
+rapl                   20480  0
+intel_cstate           20480  0
+rtw88_8821cu           12288  0
+rtw88_8821c            94208  1 rtw88_8821cu
+psmouse               290816  0
+serio_raw              20480  0
+intel_uncore          307200  0
+rtw88_usb              36864  1 rtw88_8821cu
+vfat                   24576  1
+fat                   122880  1 vfat
+i915                 6098944  42
+rtw88_core            430080  2 rtw88_8821c,rtw88_usb
+r8169                 221184  0
+i2c_i801               36864  0
+i2c_smbus              20480  1 i2c_i801
+pcspkr                 12288  0
+i2c_mux                20480  1 i2c_i801
+mac80211             2195456  2 rtw88_core,rtw88_usb
+realtek                77824  1
+phy_package            16384  1 realtek
+snd_hda_codec_alc269   184320  1
+mdio_devres            12288  1 r8169
+snd_hda_codec_realtek_lib    94208  1 snd_hda_codec_alc269
+libphy                258048  4 r8169,mdio_devres,realtek,phy_package
+snd_hda_scodec_component    20480  1 snd_hda_codec_alc269
+mdio_bus               36864  4 r8169,libphy,realtek,phy_package
+snd_hda_codec_generic   155648  2 snd_hda_codec_realtek_lib,snd_hda_codec_alc269
+mei_me                 61440  2
+hid_apple              32768  0
+drm_buddy              12288  1 i915
+cfg80211             1810432  2 rtw88_core,mac80211
+drm_display_helper    372736  1 i915
+mei                   225280  5 mei_hdcp,mei_pxp,mei_me
+lpc_ich                28672  0
+i2c_algo_bit           24576  1 i915
+snd_hda_intel          69632  2
+rfkill                 49152  5 hp_wmi,cfg80211
+cec                   118784  2 drm_display_helper,i915
+libarc4                12288  1 mac80211
+apple_mfi_fastcharge    16384  0
+snd_hda_codec         262144  6 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec_realtek_lib,snd_hda_codec_alc269,snd_hda_codec_intelhdmi
+intel_gtt              32768  1 i915
+snd_hda_core          184320  7 snd_hda_codec_generic,snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,snd_hda_codec_realtek_lib,snd_hda_codec_alc269,snd_hda_codec_intelhdmi
+video                  81920  1 i915
+snd_intel_dspcfg       49152  1 snd_hda_intel
+snd_intel_sdw_acpi     16384  1 snd_intel_dspcfg
+intel_oc_wdt           12288  1
+snd_hwdep              24576  1 snd_hda_codec
+snd_pcm               262144  4 snd_hda_codec_hdmi,snd_hda_intel,snd_hda_codec,snd_hda_core
+snd_timer              65536  3 snd_seq,snd_hrtimer,snd_pcm
+snd                   217088  17 snd_hda_codec_generic,snd_seq,snd_seq_device,snd_hda_codec_hdmi,snd_hwdep,snd_hda_intel,snd_hda_codec,snd_timer,snd_hda_codec_realtek_lib,snd_hda_codec_alc269,snd_pcm
+wmi                    45056  3 hp_wmi,video,wmi_bmof
+soundcore              16384  1 snd
+mousedev               32768  0
+sg                     57344  0
+ecryptfs              151552  0
+encrypted_keys         24576  1 ecryptfs
+vmwgfx                589824  0
+trusted                45056  1 encrypted_keys
+drm_ttm_helper         20480  1 vmwgfx
+uinput                 32768  2
+tee                    69632  1 trusted
+ttm                   184320  3 vmwgfx,drm_ttm_helper,i915
+pkcs8_key_parser       12288  0
+asn1_encoder           16384  1 trusted
+ntsync                 24576  0
+tpm_infineon           16384  0
+dm_mod                172032  0
+hid_multitouch         40960  0
+mac_hid                12288  0
+usbhid 1 0
+hid_generic 1 0
+hid_multitouch 1 0
+mac_hid 1 0
+i915 1 0
+rtw88_8821cu 1 0
+rtw88_8821c 1 0
+rtw88_usb 1 0
+rtw88_core 1 0
+r8169 1 0
+r8152 1 0
+e1000e 1 0
+igb 1 0
+igc 1 0
+cdc_ether 1 0
+rndis_host 1 0
+cdc_acm 1 0
+ftdi_sio 1 0
+ch341 1 0
+cp210x 1 0
+pl2303 1 0
+usbserial 1 0
+can 1 0
+can_raw 1 0
+can_dev 1 0
+gs_usb 1 0
+uinput 1 0
+fuse 1 0
+cuse 1 0
+tun 1 0
+wireguard 1 0
+zram 1 0
+zsmalloc 1 0
+overlay 1 0
+squashfs 1 0
+isofs 1 0
+udf 1 0
+vfat 1 0
+fat 1 0
+exfat 1 0
+ntfs3 1 0
+xfs 1 0
+usb_storage 1 0
+uas 1 0
+nvme 1 0
+nvme_core 1 0

@@ -1,0 +1,66 @@
+name: Build PikaOS 7.3 PREEMPT_RT Kernel
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build profile (host-slim ~15-20m for HP ProDesk, full-pika ~75-90m all modules)'
+        required: true
+        type: choice
+        options:
+          - host-slim
+          - full-pika
+        default: host-slim
+
+permissions:
+  contents: write
+
+jobs:
+  build-rt-kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Free unused runner disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/share/swift
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build PikaOS builder Docker image (ppa.pika-os.com toolchain)
+        run: |
+          DOCKER_BUILDKIT=1 docker build -t pika-rt-builder:nest .
+
+      - name: Compile linux-pikaos-7.3 PREEMPT_RT .deb packages
+        run: |
+          mkdir -p "${GITHUB_WORKSPACE}/out"
+          chmod +x "${GITHUB_WORKSPACE}/build-rt.sh"
+          docker run --rm \
+            -e PROFILE="${{ inputs.profile || 'host-slim' }}" \
+            -e OUT_DIR="/out" \
+            -v "${GITHUB_WORKSPACE}:/workspace" \
+            -v "${GITHUB_WORKSPACE}/out:/out" \
+            pika-rt-builder:nest \
+            bash /workspace/build-rt.sh
+
+      - name: Upload .deb workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pikaos-rt-kernel-${{ inputs.profile || 'host-slim' }}
+          path: out/*.deb
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          KVER="$(cat out/KERNEL_VERSION)"
+          PROFILE="${{ inputs.profile || 'host-slim' }}"
+          TAG="v${KVER}-pikaos-rt-${PROFILE}"
+          NOTES="PikaOS ${KVER} PREEMPT_RT kernel (${PROFILE}) built from git.pika-os.com/kernel-packages/linux-pikaos-7.3 + CachyOS 0001-rt-i915.patch."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/*.deb --clobber
+          else
+            gh release create "$TAG" out/*.deb --title "PikaOS ${KVER} PREEMPT_RT (${PROFILE})" --notes "$NOTES"
+          fi
