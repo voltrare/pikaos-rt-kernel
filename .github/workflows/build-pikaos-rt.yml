@@ -28,9 +28,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build PikaOS builder Docker image (ppa.pika-os.com toolchain)
-        run: |
-          DOCKER_BUILDKIT=1 docker build -t pika-rt-builder:nest .
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: pika-rt-builder:nest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Compile linux-pikaos-7.3 PREEMPT_RT .deb packages
         run: |

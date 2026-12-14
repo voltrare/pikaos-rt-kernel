@@ -66,10 +66,10 @@ scripts/config \
   -d PREEMPT_VOLUNTARY \
   -d PREEMPT_NONE \
   -m DRM_I915 \
-  -y BTRFS_FS \
-  -y EXT4_FS \
-  -y SATA_AHCI \
-  -y BLK_DEV_SD \
+  -e BTRFS_FS \
+  -e EXT4_FS \
+  -e SATA_AHCI \
+  -e BLK_DEV_SD \
   -m USB_HID \
   -m HID_GENERIC \
   -m HID_MULTITOUCH \
